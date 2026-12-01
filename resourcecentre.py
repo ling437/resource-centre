@@ -13,7 +13,7 @@ cameras = [
     ["C002", "Canon PowerShot A4000 IS", "Yes", ""],
     ["C003", "Olympus TG-6 Tough", "Yes", ""],
 ]
-Laptops = [
+laptops = [
     ["L001", "Lenovo Yoga Pro 7", "Yes", ""],
     ["L002", "ASUS Vivobook", "Yes", ""],
     ["L003", "HP Pavilion Plus 14", "Yes", ""],
@@ -63,7 +63,7 @@ def add_item():
     elif item_type == 2:
         tag = input("Enter asset tag >")
         desc = input("Enter description >")
-        Laptops.append([tag, desc, "Yes", ""])
+        laptops.append([tag, desc, "Yes", ""])
         print("Laptop added.")
     else:
         print("Invalid item type.")
@@ -73,7 +73,7 @@ def display_items():
     for i in cameras:
         if i[2] == "Yes":
             print(i[0], i[1])
-    for i in Laptops:
+    for i in laptops:
         if i[2] == "Yes":
             print(i[0], i[1])
 
@@ -96,12 +96,12 @@ def loan_item():
                     i[3] = due_date
                     print("Camera", tag, "loaned out.")
     elif item_type == 2:
-        for i in Laptops:
+        for i in laptops:
             if i[2] == "Yes":
                 print(i[0], i[1])
         tag = input("Enter asset tag >")
         due_date = input("Enter due date >")
-        for i in Laptops:
+        for i in laptops:
             if i[0] == tag:
                 if i[2] == "Yes":
                     i[2] = "No"
@@ -125,7 +125,7 @@ def return_item():
                 print("Camera", tag, "returned.")
     elif item_type == 2:
         tag = input("Enter asset tag >")
-        for i in Laptops:
+        for i in laptops:
             if i[0] == tag:
                 i[2] = "Yes"
                 i[3] = ""
@@ -135,7 +135,7 @@ def return_item():
                         
 def display_counts():
     print("Cameras available:", count_available(cameras))
-    print("Laptops available:", count_available(Laptops))
+    print("laptops available:", count_available(laptops))
         
 def go():
     choice = menu()
