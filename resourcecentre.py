@@ -22,7 +22,7 @@ laptops = [
 def count_available(items):
     count = 0
     for item in items:
-        if item[2] == "Yes":
+        if item[2] == AVAILABLE:
             count = count + 1
     return count
 
@@ -71,10 +71,10 @@ def add_item():
 def display_items():
     print_header("Display available items")
     for i in cameras:
-        if i[2] == "Yes":
+        if i[2] == AVAILABLE:
             print(i[0], i[1])
     for i in laptops:
-        if i[2] == "Yes":
+        if i[2] == AVAILABLE:
             print(i[0], i[1])
 
 def loan_item():
@@ -85,25 +85,25 @@ def loan_item():
     item_type = int(input("Enter option to select item type >"))
     if item_type == 1:
         for i in cameras:
-            if i[2] == "Yes":
+            if i[2] == AVAILABLE:
                 print(i[0], i[1])
         tag = input("Enter asset tag >")
         due_date = input("Enter due date >")
         for i in cameras:
             if i[0] == tag:
-                if i[2] == "Yes":
+                if i[2] == AVAILABLE:
                     i[2] = "No"
                     i[3] = due_date
                     print("Camera", tag, "loaned out.")
     elif item_type == 2:
         for i in laptops:
-            if i[2] == "Yes":
+            if i[2] == AVAILABLE:
                 print(i[0], i[1])
         tag = input("Enter asset tag >")
         due_date = input("Enter due date >")
         for i in laptops:
             if i[0] == tag:
-                if i[2] == "Yes":
+                if i[2] == AVAILABLE:
                     i[2] = "No"
                     i[3] = due_date
                     print("Laptop", tag, "loaned out.")
